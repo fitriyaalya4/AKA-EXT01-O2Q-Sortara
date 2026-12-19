@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-inner">
+        <p class="eyebrow">SORTARA • ANALISIS SORTING PARIWISATA</p>
+        <h1>Jelajahi Data Wisata.<br><span>Bandingkan Algoritmanya.</span></h1>
+        <p>Analisis Merge Sort Iteratif (Bottom-Up) dan Rekursif (Top-Down) untuk mengurutkan destinasi Indonesia
+            berdasarkan rating atau jumlah penilaian.</p>
+        <div class="actions"><a class="btn" href="/algoritma">Mulai Pengujian</a><a class="btn transparent"
+                href="#destinasi">Jelajahi Destinasi</a></div>
+        <div class="stats">
+            <div><strong>{{ jumlah }}</strong><small>Destinasi tersedia</small></div>
+            <div><strong>2 metode</strong><small>Iteratif dan Rekursif</small></div>
+            <div><strong>O(n log n)</strong><small>Kompleksitas waktu</small></div>
+        </div>
+    </div>
+</section>
+<main class="container content" id="destinasi">
+    <div class="section-head">
+        <div>
+            <p class="label">DATA DESTINASI PARIWISATA INDONESIA</p>
+            <h2>Jelajahi Semua Destinasi</h2>
+            <p>Data wisata dari Kaggle. Jumlah penilaian bukan jumlah kunjungan wisatawan.</p>
+        </div>
+    </div>
+    <section class="card">
+        <form action="/#destinasi" method="get" class="form-row" style="margin-bottom: 24px;"><label>Cari destinasi atau kota<input type="search" name="search"
+                    value="{{ kata }}" placeholder="Contoh: Bandung"></label><button class="btn" type="submit">Tampilkan</button></form>
+        {% include "tabel.html" %}
+    </section>
+</main>{% endblock %}

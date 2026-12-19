@@ -1,0 +1,11 @@
+<div class="table-scroll" style="max-height: 560px;">
+    <table>
+        <thead><tr><th>No</th><th>Destinasi</th><th>Kota</th><th>Kategori</th><th>Rating</th><th>Jumlah penilaian</th></tr></thead>
+        <tbody>
+            {% for item in hasil %}
+            <tr><td>{{ loop.index }}</td><td><b>{{ item.nama }}</b></td><td>{{ item.kota }}</td><td>{{ item.kategori }}</td><td>{{ '%.1f'|format(item.rating) }}</td><td>{{ item.penilaian }}</td></tr>
+            {% else %}<tr><td colspan="6">Tidak ada data.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="table-foot">{{ hasil|length }} destinasi ditampilkan.</div>

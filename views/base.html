@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sortara{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% if request.endpoint == 'index' %}homepage{% endif %}">
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="/" class="logo" aria-label="Sortara"><img src="{{ url_for('static', filename='assets/logo-sortara.jpeg') }}" alt="Logo Sortara by Q2Q"></a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                {% if request.endpoint != 'index' %}<a href="/">Beranda</a>{% endif %}
+                <a href="/algoritma">Algoritma</a>
+                <a href="{{ url_for('konfigurasi', n=n, kolom=kolom, urutan=urutan, metode=metode) if n is defined else url_for('konfigurasi', metode=metode|default('keduanya')) }}">Konfigurasi</a>
+                <a href="/hasil">Hasil</a>
+                <a href="/analisis">Analisis</a>
+            </nav>
+        </div>
+    </header>
+    {% block content %}{% endblock %}
+    <footer class="footer">Sortara • Tugas Besar Analisis Kompleksitas Algoritma</footer>
+</body>
+</html>

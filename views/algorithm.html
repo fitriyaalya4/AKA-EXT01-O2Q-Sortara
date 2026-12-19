@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Algoritma - Sortara{% endblock %}
+{% block content %}<main class="container content">
+    <div class="steps">
+        <a href="/">1. Beranda</a>
+        <a href="/algoritma" class="current" aria-current="step">2. Algoritma</a>
+        <a href="{{ url_for('konfigurasi', n=n, kolom=kolom, urutan=urutan, metode=metode) if n is defined else url_for('konfigurasi', metode=metode|default('keduanya')) }}">3. Konfigurasi</a>
+        <a href="/hasil">4. Hasil</a>
+        <a href="/analisis">5. Analisis</a>
+    </div>
+    <p class="label">HALAMAN 2</p>
+    <h1>Pilih Algoritma Merge Sort</h1>
+    <p class="muted">Pilih metode yang ingin digunakan. Benchmark tetap membandingkan keduanya pada input sama.</p>
+    <section class="card">
+        <form action="/konfigurasi" method="get"><label class="choice"><input type="radio" name="metode"
+                    value="iteratif"><span><b>Merge Sort Iteratif
+                        (Bottom-Up)</b><small>Gabungkan blok 1, 2, 4, 8, ... menggunakan
+                        perulangan.</small></span></label><label class="choice"><input type="radio" name="metode"
+                    value="rekursif"><span><b>Merge Sort Rekursif
+                        (Top-Down)</b><small>Memecah array secara rekursif lalu
+                        menggabungkannya.</small></span></label><label class="choice"><input type="radio"
+                    name="metode" value="keduanya" checked><span><b>Bandingkan
+                        Keduanya</b><small>Urutkan data dengan keduanya dan lihat perbedaan running
+                        time.</small></span></label>
+            <div class="actions"><a href="/" class="btn secondary">Kembali</a><button class="btn" type="submit">Lanjut
+                    Konfigurasi</button></div>
+        </form>
+    </section>
+</main>{% endblock %}

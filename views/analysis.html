@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Analisis - Sortara{% endblock %}
+{% block content %}
+<main class="container content">
+    <div class="steps">
+        <a href="/">1. Beranda</a>
+        <a href="/algoritma">2. Algoritma</a>
+        <a href="{{ url_for('konfigurasi', n=n, kolom=kolom, urutan=urutan, metode=metode) if n is defined else url_for('konfigurasi', metode=metode|default('keduanya')) }}">3. Konfigurasi</a>
+        <a href="/hasil">4. Hasil</a>
+        <a href="/analisis" class="current" aria-current="step">5. Analisis</a>
+    </div>
+    <p class="label">HALAMAN 5</p>
+    <h1>Visualisasi Running Time</h1>
+    {% if pengujian is none %}
+    <section class="card empty-state">
+        <h2>Belum Ada Data Analisis</h2>
+        <p class="muted">Silakan lakukan pengujian terlebih dahulu untuk melihat grafik running time dan perbandingan kedua algoritma.</p>
+        <a href="/algoritma" class="btn">Mulai Pengujian</a>
+    </section>
+    {% else %}
+    <p class="muted">Grafik menggunakan hasil pengukuran Python dari pengujian yang sama pada beberapa ukuran input hingga {{ n }} destinasi.</p>
+    {% if not pengujian.valid %}<p class="error">Verifikasi hasil pengurutan gagal.</p>{% endif %}
+    <section class="card">
+        <h2>Grafik Perbandingan Merge Sort</h2>
+        <p><span class="legend iter">● Iteratif (Bottom-Up)</span> <span class="legend recur">● Rekursif (Top-Down)</span></p>
+        <div class="chart-scroll"><svg viewBox="0 0 800 365" role="img" aria-label="Grafik perbandingan running time">
+            {% for y in [60, 177, 295] %}<line x1="85" y1="{{ y }}" x2="715" y2="{{ y }}" stroke="#e2e8f0"/>{% endfor %}
+            <text x="76" y="65" text-anchor="end" font-size="12" fill="#64748b">{{ '%.4f'|format(maksimum) }}</text>
+            <text x="76" y="181" text-anchor="end" font-size="12" fill="#64748b">{{ '%.4f'|format(maksimum / 2) }}</text>
+            <text x="76" y="299" text-anchor="end" font-size="12" fill="#64748b">0</text>
+            <polyline points="{% for b in tabel %}{{ b.x }},{{ b.y_iteratif }} {% endfor %}" stroke="#7746e7" stroke-width="3" fill="none"/>
+            <polyline points="{% for b in tabel %}{{ b.x }},{{ b.y_rekursif }} {% endfor %}" stroke="#0ea5e9" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+            {% for b in tabel %}
+            <circle cx="{{ b.x }}" cy="{{ b.y_iteratif }}" r="4" fill="#7746e7"/>
+            <circle cx="{{ b.x }}" cy="{{ b.y_rekursif }}" r="4" fill="#0ea5e9"/>
+            {% endfor %}
+            {% for pecahan in [0, 0.25, 0.5, 0.75, 1] %}<text x="{{ 85 + pecahan * 630 }}" y="324" text-anchor="middle" font-size="12" fill="#64748b">{{ (n * pecahan)|round|int }}</text>{% endfor %}
+            <text x="400" y="352" text-anchor="middle" font-size="14" fill="#64748b">Ukuran input (n)</text>
+        </svg></div>
+        <p class="muted">Sumbu Y: waktu (ms). Dua garis dapat berhimpit jika waktunya berdekatan.</p>
+    </section>
+    <section class="card"><h2>Data Pendukung Grafik</h2><div class="table-scroll"><table><thead><tr><th>Input (n)</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th><th>Perbandingan iteratif</th><th>Perbandingan rekursif</th></tr></thead><tbody>
+    {% for b in tabel %}<tr><td>{{ b.n }}</td><td>{{ '%.4f'|format(b.iteratif) }}</td><td>{{ '%.4f'|format(b.rekursif) }}</td><td>{{ b.jumlah_iteratif }}</td><td>{{ b.jumlah_rekursif }}</td></tr>{% endfor %}
+    </tbody></table></div></section>
+    <div class="actions"><a class="btn secondary" href="{{ url_for('hasil') }}">Hasil Pengurutan</a><a class="btn" href="/">Kembali ke Beranda</a></div>
+    {% endif %}
+</main>
+{% endblock %}

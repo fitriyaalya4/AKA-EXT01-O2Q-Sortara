@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Konfigurasi - Sortara{% endblock %}
+{% block content %}<main class="container content">
+    <div class="steps">
+        <a href="/">1. Beranda</a>
+        <a href="/algoritma">2. Algoritma</a>
+        <a href="{{ url_for('konfigurasi', n=n, kolom=kolom, urutan=urutan, metode=metode) if n is defined else url_for('konfigurasi', metode=metode|default('keduanya')) }}" class="current" aria-current="step">3. Konfigurasi</a>
+        <a href="/hasil">4. Hasil</a>
+        <a href="/analisis">5. Analisis</a>
+    </div>
+    <p class="label">HALAMAN 3</p>
+    <h1>Konfigurasi Pengurutan</h1>
+    <p class="muted">Tentukan input size sendiri, kriteria data, dan arah pengurutan.</p>{% if error %}<div
+        class="error">{{ error }}</div>{% endif %}<section class="card">
+        <form action="/hasil" method="post"><input type="hidden" name="metode" value="{{ metode }}">
+            <div class="form-grid"><label>Dataset<input value="Indonesia Tourism Destination (Kaggle)" disabled></label>
+                <div><label>Ukuran input (n)<input type="number" name="n" min="1" max="{{ jumlah }}"
+                            value="{{ n|default(50) }}" required></label><small class="muted">Masukkan 1-{{ jumlah }} data.
+                        Boleh angka bebas.</small>
+                    
+                </div><label>Kriteria pengurutan<select name="kolom">
+                        <option value="rating" {% if kolom == "rating" %}selected{% endif %}>Rating destinasi
+                        </option>
+                        <option value="penilaian" {% if kolom == "penilaian" %}selected{% endif %}>Jumlah
+                            penilaian (bukan kunjungan)</option>
+                    </select></label><label>Urutan<select name="urutan">
+                        <option value="desc" {% if urutan == "desc" %}selected{% endif %}>Descending (tertinggi ke
+                            terendah)</option>
+                        <option value="asc" {% if urutan == "asc" %}selected{% endif %}>Ascending (terendah ke
+                            tertinggi)</option>
+                    </select></label>
+            </div>
+            <p class="notice">Running time adalah <b>rata-rata 20 pengulangan</b> pada setiap input size. Kedua
+                algoritma dijalankan pada input identik, dengan 3 pemanasan dan urutan eksekusi bergantian. Jumlah perbandingan dihitung terpisah.</p>
+            <div class="actions"><a href="/algoritma" class="btn secondary">Kembali</a><button type="submit"
+                    class="btn">Jalankan Pengujian</button></div>
+        </form>
+    </section>
+</main>{% endblock %}

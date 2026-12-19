@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Hasil - Sortara{% endblock %}
+{% block content %}
+<main class="container content">
+    <div class="steps">
+        <a href="/">1. Beranda</a>
+        <a href="/algoritma">2. Algoritma</a>
+        <a href="{{ url_for('konfigurasi', n=n, kolom=kolom, urutan=urutan, metode=metode) if n is defined else url_for('konfigurasi', metode=metode|default('keduanya')) }}">3. Konfigurasi</a>
+        <a href="/hasil" class="current" aria-current="step">4. Hasil</a>
+        <a href="/analisis">5. Analisis</a>
+    </div>
+    <p class="label">HALAMAN 4</p>
+    <h1>Hasil Pengurutan & Perbandingan</h1>
+    {% if pengujian is none %}
+    <section class="card empty-state">
+        <h2>Belum Ada Hasil Pengujian</h2>
+        <p class="muted">Silakan lakukan pengujian terlebih dahulu untuk melihat hasil pengurutan dan running time.</p>
+        <a href="/algoritma" class="btn">Mulai Pengujian</a>
+    </section>
+    {% else %}
+    <p class="muted">{{ n }} destinasi • {{ 'Rating' if kolom == 'rating' else 'Jumlah penilaian' }} • {{ 'Descending' if urutan == 'desc' else 'Ascending' }} • Metode: {{ metode }}</p>
+    <div class="summary">
+        <div class="card"><small>Input Size</small><strong>{{ n }}</strong></div>
+        <div class="card"><small>Merge Sort Iteratif (Bottom-up)</small><strong>{{ '%.4f'|format(waktu_iteratif) }} ms</strong><small>Rata-rata 20 pengulangan</small><p>Perbandingan: <b>{{ jumlah_iteratif }}</b></p></div>
+        <div class="card"><small>Merge Sort Rekursif (Top-down)</small><strong>{{ '%.4f'|format(waktu_rekursif) }} ms</strong><small>Rata-rata 20 pengulangan</small><p>Perbandingan: <b>{{ jumlah_rekursif }}</b></p></div>
+    </div>
+    {% if identik %}<div class="notice">Hasil kedua algoritma identik dan sesuai urutan referensi.</div>{% else %}<div class="error">Verifikasi hasil pengurutan gagal.</div>{% endif %}
+    <section class="card">
+        <h2>Semua Destinasi Terurut</h2>
+        <p class="muted">Gulir tabel untuk melihat seluruh hasil.</p>
+        {% include 'tabel.html' %}
+    </section>
+    <div class="actions"><a href="{{ url_for('konfigurasi', n=n, kolom=kolom, urutan=urutan, metode=metode) }}" class="btn secondary">Pengujian Ulang</a><a href="{{ url_for('analisis') }}" class="btn">Lihat Grafik</a></div>
+    {% endif %}
+</main>
+{% endblock %}
